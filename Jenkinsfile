@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Clonage') {
             steps {
-                git credentialsId: 'github-token', url: 'https://github.com/midox-sys/mon_projet.git'
+                git branch: 'main', credentialsId: 'github-token', url: 'https://github.com/midox-sys/mon_projet.git'
             }
         }
         stage('Setup') {
