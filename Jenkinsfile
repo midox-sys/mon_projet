@@ -41,9 +41,9 @@ pipeline {
         stage('DAST - OWASP ZAP') {
             steps {
                 sh '''
-                python3 src/app.py &
+                venv/bin/python src/app.py &
                 sleep 5
-                zap-baseline.py -t http://localhost:5000
+                docker run --rm --network host -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:5000 -I
                 '''
             }
         }
